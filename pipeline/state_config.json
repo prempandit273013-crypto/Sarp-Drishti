@@ -1,0 +1,53 @@
+{
+  "_note": "Relative snakebite burden weights (deaths per 100k, literature-informed ranking) and state-level agricultural field-exposure calendars. Weights are RELATIVE: the model rescales them so the national total matches the burden target (58,000 deaths/yr, Suraweera et al. 2020). Replace with GBD/NVBDCP state estimates in the app's Calibration panel.",
+  "national": {
+    "deaths_per_year": 58000,
+    "envenomings_per_year": 1200000,
+    "cases_per_death_note": "implied CFR ~4.8% of reported envenomings"
+  },
+  "field_exposure": {
+    "rice_kharif":        [0.30, 0.22, 0.20, 0.25, 0.35, 0.55, 0.92, 0.45, 0.30, 0.85, 0.95, 0.35],
+    "rice_double":        [0.45, 0.30, 0.20, 0.25, 0.35, 0.55, 0.92, 0.50, 0.72, 0.85, 0.95, 0.55],
+    "wheat_rabi":         [0.15, 0.15, 0.62, 0.92, 0.55, 0.32, 0.50, 0.35, 0.22, 0.60, 0.35, 0.18],
+    "central_mixed":      [0.20, 0.18, 0.30, 0.52, 0.35, 0.60, 0.85, 0.35, 0.25, 0.72, 0.82, 0.30],
+    "plantation_hills":   [0.35, 0.30, 0.40, 0.55, 0.45, 0.55, 0.70, 0.55, 0.60, 0.75, 0.70, 0.45]
+  },
+  "states": {
+    "Andhra Pradesh":                { "weight": 5.6, "zone": "rice_double" },
+    "Arunachal Pradesh":             { "weight": 3.0, "zone": "plantation_hills" },
+    "Assam":                         { "weight": 4.4, "zone": "rice_double" },
+    "Bihar":                         { "weight": 6.5, "zone": "rice_kharif" },
+    "Chhattisgarh":                  { "weight": 5.9, "zone": "rice_kharif" },
+    "Goa":                           { "weight": 2.8, "zone": "rice_double" },
+    "Gujarat":                       { "weight": 3.4, "zone": "central_mixed" },
+    "Haryana":                       { "weight": 3.1, "zone": "wheat_rabi" },
+    "Himachal Pradesh":              { "weight": 2.2, "zone": "wheat_rabi" },
+    "Jammu and Kashmir":             { "weight": 2.0, "zone": "wheat_rabi" },
+    "Jharkhand":                     { "weight": 6.2, "zone": "rice_kharif" },
+    "Karnataka":                     { "weight": 3.2, "zone": "rice_double" },
+    "Kerala":                        { "weight": 2.6, "zone": "plantation_hills" },
+    "Madhya Pradesh":                { "weight": 6.8, "zone": "central_mixed" },
+    "Maharashtra":                   { "weight": 4.2, "zone": "central_mixed" },
+    "Odisha (Orissa)":               { "weight": 6.9, "zone": "rice_double" },
+    "Punjab":                        { "weight": 2.4, "zone": "wheat_rabi" },
+    "Rajasthan":                     { "weight": 5.2, "zone": "wheat_rabi" },
+    "Tamil Nadu":                    { "weight": 3.6, "zone": "rice_double" },
+    "Telangana":                     { "weight": 5.4, "zone": "rice_double" },
+    "Uttar Pradesh":                 { "weight": 5.4, "zone": "rice_kharif" },
+    "Uttarakhand":                   { "weight": 3.6, "zone": "wheat_rabi" },
+    "West Bengal":                   { "weight": 4.9, "zone": "rice_double" },
+    "Andaman & Nicobar Islands":     { "weight": 3.2, "zone": "plantation_hills" },
+    "Chandigarh":                    { "weight": 1.2, "zone": "wheat_rabi" },
+    "Dadra & Nagar Haveli":          { "weight": 3.0, "zone": "central_mixed" },
+    "Daman & Diu":                   { "weight": 2.8, "zone": "central_mixed" },
+    "Delhi":                         { "weight": 0.9, "zone": "wheat_rabi" },
+    "Lakshadweep":                   { "weight": 0.6, "zone": "plantation_hills" },
+    "Manipur":                       { "weight": 2.2, "zone": "plantation_hills" },
+    "Meghalaya":                     { "weight": 2.8, "zone": "plantation_hills" },
+    "Mizoram":                       { "weight": 3.4, "zone": "plantation_hills" },
+    "Nagaland":                      { "weight": 2.6, "zone": "plantation_hills" },
+    "Puducherry (Pondicherry)":      { "weight": 3.0, "zone": "rice_double" },
+    "Sikkim":                        { "weight": 2.4, "zone": "plantation_hills" },
+    "Tripura":                       { "weight": 3.8, "zone": "rice_double" }
+  }
+}

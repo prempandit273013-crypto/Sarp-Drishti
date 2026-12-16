@@ -1,0 +1,11 @@
+.venv/
+tools/
+__pycache__/
+*.pyc
+data/
+reports/
+models/
+.spark-warehouse/
+metastore_db/
+derby.log
+kivy_demo.py

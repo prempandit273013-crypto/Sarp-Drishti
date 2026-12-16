@@ -1,0 +1,8 @@
+# Freebuff internal folder (must not be committed)
+.freebuff/
+
+# Large downloaded source data and pipeline caches
+data/raw/
+data/cache_climate/
+data/cache_power/
+*.log

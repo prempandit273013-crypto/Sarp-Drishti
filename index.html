@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sarp-Drishti · Snakebite risk &amp; antivenom pre-positioning, India</title>
+<link rel="stylesheet" href="app/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M8 32c0-7 6-8 11-9s11-2 11-8-6-8-11-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="19" cy="7" r="2.6" fill="currentColor"/>
+      <path d="M8 32l-3 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>SARP<span>-</span>DRISHTI</h1>
+      <p>Snakebite risk forecasting &amp; antivenom pre-positioning · India</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="badge" id="dataBadge">loading district layer…</span>
+    <button class="ghost" id="paramsBtn">Model parameters</button>
+    <button class="ghost" id="methodsBtn">Methods &amp; data</button>
+  </div>
+</header>
+
+<section class="controls" aria-label="Scenario controls">
+  <div class="control-group months">
+    <span class="label">Month</span>
+    <div class="chips" id="monthChips"></div>
+    <button class="playbtn" id="playBtn" title="Animate the year">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
+      <span>Play</span>
+    </button>
+  </div>
+
+  <div class="control-group">
+    <span class="label">Colour map by</span>
+    <div class="seg" id="metricSeg">
+      <button data-metric="cases" class="on">Burden</button>
+      <button data-metric="rate">Rate / 100k</button>
+      <button data-metric="gap">Coverage gap</button>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <span class="label">Allocation</span>
+    <div class="seg" id="scenarioSeg">
+      <button data-scenario="baseline">Status quo</button>
+      <button data-scenario="optimized" class="on">Optimised</button>
+    </div>
+  </div>
+
+  <div class="control-group budget">
+    <span class="label">Antivenom budget <b id="budgetOut">4.2M vials / yr</b></span>
+    <input type="range" id="budget" min="0.4" max="9" step="0.1" value="4.2" />
+    <div class="range-ends"><span>0.4M</span><span>9M</span></div>
+  </div>
+</section>
+
+<main class="grid">
+  <section class="card mapcard">
+    <div class="card-head">
+      <div>
+        <h2 id="mapTitle">Expected envenomings · December</h2>
+        <p id="mapSub">District-month forecast from rainfall, temperature and crop calendars</p>
+      </div>
+      <div class="mini-legend" id="legend"></div>
+    </div>
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 620 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="India district risk map"></svg>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </div>
+    <div class="map-foot">
+      <span id="legendNote">Shading = within-district monthly burden, log scale</span>
+      <span class="hint">Click a district for its forecast</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="kpis" id="kpis"></div>
+    <div class="card detail" id="detail"></div>
+    <div class="card hotspots">
+      <div class="card-head tight">
+        <h2>Hotspots this month</h2>
+        <span class="muted" id="hotspotBasis">by burden</span>
+      </div>
+      <ol id="hotspots"></ol>
+    </div>
+  </aside>
+</main>
+
+<section class="card plan">
+  <div class="card-head">
+    <div>
+      <h2>Pre-positioning plan</h2>
+      <p id="planSummary">—</p>
+    </div>
+    <div class="plan-actions">
+      <input type="search" id="planSearch" placeholder="Filter district or state…" />
+      <button class="ghost" id="exportCsv">Export CSV</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>District</th><th>State</th>
+          <th class="num">Cases / yr</th>
+          <th class="num">Need (vials)</th>
+          <th class="num">Pre-position</th>
+          <th class="num">Coverage</th>
+          <th class="num">Last-mile loss</th>
+          <th class="num">Depot (km)</th>
+        </tr>
+      </thead>
+      <tbody id="planBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="methods" id="methods" hidden>
+  <h2>Methods, data and limits</h2>
+  <div class="methods-grid">
+    <div>
+      <h3>How the forecast is built</h3>
+      <p><b>Level.</b> Annual envenomings per district = state burden weight × population × a wetness eco-multiplier. State weights are literature-informed <i>relative</i> weights, rescaled so the national total equals the anchor of 1.2 million envenomings and 58,000 deaths per year. Within a state, the weight is redistributed across districts by population and rainfall.</p>
+      <p><b>Season.</b> Each district's annual burden is spread over 12 months by three drivers: (1) log rainfall in the previous month, standardised against that district's own climatology — the monsoon flush of amphibians and rodents, and flooded burrows; (2) a unimodal temperature activity curve peaking near 29 °C; (3) the state's crop calendar, where transplanting and harvest put bare hands and feet in fields at dawn and dusk.</p>
+      <p><b>Antivenom.</b> Need = cases × 10 vials × 1.1 for wastage (WHO polyvalent dosing). Stock converts to treated patients through a saturating response — facilities, staff and patient travel bind before supply does — and loses a share to last-mile transport from the state depot. Allocation maximises deaths averted per vial by water-filling on marginal return, with a per-store expiry cap of 1.25× annual need.</p>
+      <p><b>Case fatality.</b> A population average across all recorded bites, including dry bites: 6% untreated, 0.5% treated. The pair is calibrated so the status-quo allocation at the default budget reproduces the published 58,000-deaths-a-year anchor — it is a structural assumption, and both values are adjustable.</p>
+    </div>
+    <div>
+      <h3>Data</h3>
+      <ul>
+        <li><b>Boundaries</b> — 594 district polygons (GADM via geohacker/india). c.2014 vintage: Telangana districts are counted inside Andhra Pradesh.</li>
+        <li><b>Population</b> — Census of India 2011 district totals; 498 districts matched by name, the remaining 96 estimated from state density.</li>
+        <li><b>Climate</b> — MERRA-2 monthly climatology (1991–2020) from the NASA POWER API at each district centroid, bias-corrected against ERA5 data pulled through Open-Meteo for 205 overlapping districts. The correction is a per-month temperature offset and rainfall ratio, applied everywhere so the map is one consistent field rather than a source mosaic.</li>
+        <li><b>Burden anchors</b> — 58,000 deaths and ~1.2 million envenomings per year (Suraweera et al., eLife 2020).</li>
+        <li><b>Crop calendars</b> — curated state-level transplanting/harvest windows (five agro-zones).</li>
+        <li><b>Dosing</b> — WHO SEARO snakebite management guidance.</li>
+      </ul>
+      <h3>What this is not</h3>
+      <p>Not a district-level burden estimate. India has no routine district snakebite surveillance, so district totals are modelled disaggregation, not measurement; the rainfall gradient inside a state is a hypothesis about snake density, not a fitted effect. The model is built to be replaced piece by piece: load a GBD or NVBDCP district extract into the calibration table and the same interface becomes an operational tool.</p>
+      <p>Seasonality coefficients are expert-set, not estimated from bite records — the honest next step is to fit them against HMIS/NVBDCP monthly case counts for the states that publish them, and to validate against the monsoon timing of antivenom stock-outs.</p>
+    </div>
+  </div>
+</section>
+
+<aside class="drawer" id="paramsDrawer" hidden>
+  <div class="drawer-head">
+    <h2>Model parameters</h2>
+    <button class="ghost" id="closeParams">Close</button>
+  </div>
+  <p class="muted small">Every constant is live. Drag and watch the hotspot map and the plan move.</p>
+  <div id="paramFields"></div>
+  <button class="ghost wide" id="resetParams">Reset to defaults</button>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<script type="module" src="app/js/app.js"></script>
+</body>
+</html>
